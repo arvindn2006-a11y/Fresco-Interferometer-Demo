@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLASTER MOSAIC: THE RENAISSANCE CODE — An Arvind Original</title>
+  <meta name="description" content="Plaster Mosaic: The Renaissance Code — An Arvind Original. A Renaissance wave-interference action-puzzle game built with HTML5 Canvas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="state-intro">
+  <!-- Full-viewport Canvas -->
+  <canvas id="gameCanvas" aria-label="Plaster Mosaic Game Canvas"></canvas>
+
+  <!-- Subtle Audio Prompt during Intro (auto-hides on first interaction) -->
+  <div id="audioUnlockHint" class="audio-hint">
+    <span class="audio-hint-dot"></span>
+    <span>Click anywhere or press any key to awaken the sanctuary audio</span>
+  </div>
+
+  <!-- PHASE 2: CINEMATIC BRAND INTRO OVERLAY -->
+  <section id="introOverlay" class="overlay intro-overlay active" aria-label="Cinematic Introduction">
+    <div class="intro-vignette"></div>
+
+    <div id="introBrand" class="intro-brand" aria-live="polite">
+      <div class="brand-rule brand-rule-top"></div>
+      <div id="brandText" class="brand-text" aria-label="AN ARVIND ORIGINAL"></div>
+      <div class="brand-rule brand-rule-bottom"></div>
+    </div>
+
+    <div id="introTitleBlock" class="intro-title-block">
+      <p class="intro-eyebrow">AN ARVIND ORIGINAL</p>
+      <h1 class="game-title">
+        <span class="title-main">PLASTER MOSAIC</span>
+        <span class="title-sub">THE RENAISSANCE CODE</span>
+      </h1>
+      <p class="intro-tagline">Master the harmonic waters. Preserve the living fresco.</p>
+      <div class="intro-actions">
+        <button id="btnStartFromIntro" class="btn-primary btn-gold-glow">
+          <span>ENTER SANCTUARY</span>
+        </button>
+      </div>
+    </div>
+
+    <button id="btnSkipIntro" class="btn-ghost btn-skip-intro" title="Skip Introduction (Space / Esc)">
+      SKIP INTRO
+    </button>
+  </section>
+
+  <!-- PHASE 4: MAIN MENU OVERLAY -->
+  <section id="mainMenuOverlay" class="overlay menu-overlay" aria-label="Main Menu">
+    <div class="menu-shell">
+      <header class="menu-header">
+        <div class="menu-brand-pill">AN ARVIND ORIGINAL</div>
+        <h2 class="menu-logo">
+          <span class="menu-logo-main">PLASTER MOSAIC</span>
+          <span class="menu-logo-sub">THE RENAISSANCE CODE</span>
+        </h2>
+        <div class="player-summary-bar" id="playerSummaryBar">
+          <div class="summary-chip"><span class="chip-label">RANK</span><span id="summaryRank" class="chip-value">Apprentice</span></div>
+          <div class="summary-chip"><span class="chip-label">STARS</span><span id="summaryStars" class="chip-value">0 / 36</span></div>
+          <div class="summary-chip"><span class="chip-label">XP</span><span id="summaryXP" class="chip-value">0</span></div>
+        </div>
+      </header>
+
+      <nav class="menu-nav" aria-label="Primary Navigation">
+        <button id="btnContinue" class="menu-btn menu-btn-featured">
+          <span class="btn-title">CONTINUE</span>
+          <span id="continueSubtitle" class="btn-desc">Resume Level 1: The Awakening</span>
+        </button>
+        <button id="btnNewGame" class="menu-btn">
+          <span class="btn-title">NEW GAME</span>
+          <span class="btn-desc">Begin a fresh Renaissance journey</span>
+        </button>
+        <button id="btnLevelSelect" class="menu-btn">
+          <span class="btn-title">LEVEL SELECT</span>
+          <span class="btn-desc">4 Worlds &bull; 12 Architectural Chambers</span>
+        </button>
+        <button id="btnDailyChallenge" class="menu-btn">
+          <span class="btn-title">DAILY CHALLENGE</span>
+          <span id="dailySubtitle" class="btn-desc">Today's unique harmonic alignment</span>
+        </button>
+        <button id="btnExtraModes" class="menu-btn">
+          <span class="btn-title">GAME MODES</span>
+          <span class="btn-desc">Time Trial &bull; Perfect Alignment &bull; Endless &bull; Practice</span>
+        </button>
+        <div class="menu-row-pair">
+          <button id="btnCollection" class="menu-btn menu-btn-compact">
+            <span class="btn-title">COLLECTION</span>
+            <span class="btn-desc">Mosaics &amp; Domes</span>
+          </button>
+          <button id="btnAchievements" class="menu-btn menu-btn-compact">
+            <span class="btn-title">ACHIEVEMENTS</span>
+            <span id="achCountDesc" class="btn-desc">0 / 10 Unlocked</span>
+          </button>
+        </div>
+        <div class="menu-row-pair">
+          <button id="btnSettings" class="menu-btn menu-btn-compact">
+            <span class="btn-title">SETTINGS</span>
+            <span class="btn-desc">Audio, Graphics &amp; Controls</span>
+          </button>
+          <button id="btnHowToPlay" class="menu-btn menu-btn-compact">
+            <span class="btn-title">HOW TO PLAY</span>
+            <span class="btn-desc">Wave Interference Guide</span>
+          </button>
+        </div>
+      </nav>
+
+      <footer class="menu-footer">
+        <button id="btnReplayIntro" class="btn-text-link">Replay Cinematic Intro</button>
+        <span class="footer-sep">&bull;</span>
+        <button id="btnMenuMute" class="btn-text-link">Sound: ON</button>
+        <span class="footer-sep">&bull;</span>
+        <button id="btnMenuFullscreen" class="btn-text-link">Fullscreen</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- 4-WORLD CHAPTER MAP / LEVEL SELECT -->
+  <section id="levelSelectOverlay" class="overlay panel-overlay" aria-label="Level Select">
+    <div class="panel-container panel-wide">
+      <div class="panel-header">
+        <div>
+          <p class="panel-eyebrow">THE RENAISSANCE CHAPTER MAP</p>
+          <h2 class="panel-title">SELECT CHAMBER</h2>
+        </div>
+        <button class="btn-close-panel" data-close-overlay="levelSelectOverlay">&larr; BACK TO MENU</button>
+      </div>
+      <div id="worldsGrid" class="worlds-grid"></div>
+    </div>
+  </section>
+
+  <!-- EXTRA GAME MODES OVERLAY -->
+  <section id="modesOverlay" class="overlay panel-overlay" aria-label="Extra Game Modes">
+    <div class="panel-container">
+      <div class="panel-header">
+        <div>
+          <p class="panel-eyebrow">SPECIALIZED TRIALS</p>
+          <h2 class="panel-title">GAME MODES</h2>
+        </div>
+        <button class="btn-close-panel" data-close-overlay="modesOverlay">&larr; BACK TO MENU</button>
+      </div>
+      <div class="modes-grid">
+        <article class="mode-card" data-mode="daily">
+          <div class="mode-badge">DAILY</div>
+          <h3>Daily Puzzle</h3>
+          <p>A deterministic harmonic configuration generated fresh each day. Build your daily streak.</p>
+          <div class="mode-meta" id="modeDailyMeta">Status: Ready</div>
+          <button class="btn-primary mode-launch-btn" data-launch-mode="daily">PLAY DAILY</button>
+        </article>
+        <article class="mode-card" data-mode="timetrial">
+          <div class="mode-badge">TIMED</div>
+          <h3>Time Trial</h3>
+          <p>Race against rapidly drying lime plaster. Solve complex interference networks before the clock hits zero.</p>
+          <div class="mode-meta" id="modeTimeTrialMeta">Best Score: 0</div>
+          <button class="btn-primary mode-launch-btn" data-launch-mode="timetrial">START TIME TRIAL</button>
+        </article>
+        <article class="mode-card" data-mode="perfect">
+          <div class="mode-badge">PRECISION</div>
+          <h3>Perfect Alignment</h3>
+          <p>Strict move limit! Cancel all destructive ripples using the exact minimum number of mosaic rotations.</p>
+          <div class="mode-meta" id="modePerfectMeta">Cleared: 0</div>
+          <button class="btn-primary mode-launch-btn" data-launch-mode="perfect">TEST PRECISION</button>
+        </article>
+        <article class="mode-card" data-mode="endless">
+          <div class="mode-badge">ENDLESS</div>
+          <h3>Endless Mode</h3>
+          <p>Survive escalating waves of destructive ripples, shifting tides, and multi-target sanctuaries.</p>
+          <div class="mode-meta" id="modeEndlessMeta">Best Wave: 0</div>
+          <button class="btn-primary mode-launch-btn" data-launch-mode="endless">ENTER ENDLESS</button>
+        </article>
+        <article class="mode-card" data-mode="practice">
+          <div class="mode-badge">RELAXED</div>
+          <h3>Practice Mode</h3>
+          <p>No drying timer, unlimited moves, and full oscilloscope feedback to master wave superposition.</p>
+          <div class="mode-meta">Unlimited Attempts</div>
+          <button class="btn-primary mode-launch-btn" data-launch-mode="practice">OPEN PRACTICE</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION OVERLAY -->
+  <section id="collectionOverlay" class="overlay panel-overlay" aria-label="Mosaic & Dome Collection">
+    <div class="panel-container panel-wide">
+      <div class="panel-header">
+        <div>
+          <p class="panel-eyebrow">UNLOCKABLE ARTISTRY</p>
+          <h2 class="panel-title">MOSAIC &amp; DOME COLLECTION</h2>
+        </div>
+        <button class="btn-close-panel" data-close-overlay="collectionOverlay">&larr; BACK TO MENU</button>
+      </div>
+      <div class="collection-section">
+        <h3 class="collection-heading">Mosaic Dial Designs</h3>
+        <div id="mosaicCollectionGrid" class="collection-grid"></div>
+      </div>
+      <div class="collection-section">
+        <h3 class="collection-heading">Sanctuary Architectural Themes</h3>
+        <div id="bgCollectionGrid" class="collection-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS OVERLAY -->
+  <section id="achievementsOverlay" class="overlay panel-overlay" aria-label="Achievements">
+    <div class="panel-container">
+      <div class="panel-header">
+        <div>
+          <p class="panel-eyebrow">MASTER BUILDER HONORS</p>
+          <h2 class="panel-title">ACHIEVEMENTS</h2>
+        </div>
+        <button class="btn-close-panel" data-close-overlay="achievementsOverlay">&larr; BACK TO MENU</button>
+      </div>
+      <div id="achievementsGrid" class="achievements-grid"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS OVERLAY -->
+  <section id="settingsOverlay" class="overlay panel-overlay" aria-label="Settings">
+    <div class="panel-container panel-narrow">
+      <div class="panel-header">
+        <div>
+          <p class="panel-eyebrow">PREFERENCES &amp; ACCESSIBILITY</p>
+          <h2 class="panel-title">SETTINGS</h2>
+        </div>
+        <button class="btn-close-panel" data-close-overlay="settingsOverlay">&larr; CLOSE</button>
+      </div>
+      <div class="settings-list">
+        <div class="setting-row">
+          <label for="setMusicVol">Music Volume <span id="valMusicVol">70%</span></label>
+          <input id="setMusicVol" type="range" min="0" max="100" value="70" />
+        </div>
+        <div class="setting-row">
+          <label for="setSfxVol">SFX Volume <span id="valSfxVol">85%</span></label>
+          <input id="setSfxVol" type="range" min="0" max="100" value="85" />
+        </div>
+        <div class="setting-row setting-toggle">
+          <span>Mute All Audio</span>
+          <button id="btnToggleMute" class="btn-toggle">OFF</button>
+        </div>
+        <div class="setting-row">
+          <label for="setQuality">Visual Quality</label>
+          <select id="setQuality">
+            <option value="high">High (Full Particles &amp; Caustics)</option>
+            <option value="medium">Medium (Balanced)</option>
+            <option value="low">Low (Performance)</option>
+          </select>
+        </div>
+        <div class="setting-row setting-toggle">
+          <span>Reduced Motion</span>
+          <button id="btnToggleReducedMotion" class="btn-toggle">OFF</button>
+        </div>
+        <div class="setting-row setting-toggle">
+          <span>Fullscreen Mode</span>
+          <button id="btnToggleFullscreen" class="btn-toggle">OFF</button>
+        </div>
+        <div class="setting-row setting-danger">
+          <span>Reset All Saved Progress</span>
+          <button id="btnResetProgress" class="btn-danger">RESET DATA</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO PLAY OVERLAY -->
+  <section id="howToPlayOverlay" class="overlay panel-overlay" aria-label="How To Play">
+    <div class="panel-container">
+      <div class="panel-header">
+        <div>
+          <p class="panel-eyebrow">INTERFEROMETER MANUAL</p>
+          <h2 class="panel-title">HOW TO PLAY</h2>
+        </div>
+        <button class="btn-close-panel" data-close-overlay="howToPlayOverlay">&larr; CLOSE</button>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h4>1. Observe the Destructive Wave</h4>
+          <p>Crimson ripples surge through the stone channels toward delicate wet-plaster fresco targets. Watch the live wave oscilloscope in the HUD.</p>
+        </div>
+        <div class="guide-card">
+          <h4>2. Rotate Mosaic Interferometers</h4>
+          <p>Click any glowing gold mosaic node (or use <code>Tab</code> + <code>A/D</code> or <code>&larr;/&rarr;</code>) to shift its phase angle or amplitude. Opposite phases (180&deg;) cancel destructive waves!</p>
+        </div>
+        <div class="guide-card">
+          <h4>3. Adapt to Tide Reversals</h4>
+          <p>In deeper galleries, the tide alternates between <strong>FLOOD</strong> and <strong>EBB</strong>, reversing water flow and shifting channel phase. Plan ahead!</p>
+        </div>
+        <div class="guide-card">
+          <h4>4. Beat the Drying Lime Plaster</h4>
+          <p>Complete the cancellation before the lime plaster dries or your move allowance runs out. Consecutive accurate adjustments build a <strong>Combo Multiplier</strong>.</p>
+        </div>
+      </div>
+      <div class="controls-box">
+        <h4>Keyboard &amp; Mouse Controls</h4>
+        <div class="controls-chips">
+          <span><strong>Click Node</strong>: Rotate / Adjust</span>
+          <span><strong>Right-Click / Shift+Click</strong>: Reverse Step</span>
+          <span><strong>Tab / &uarr;&darr;</strong>: Select Node</span>
+          <span><strong>&larr;&rarr; / A D / Q E</strong>: Adjust Phase</span>
+          <span><strong>H</strong>: Puzzle Hint</span>
+          <span><strong>R</strong>: Restart Level</span>
+          <span><strong>P / Esc</strong>: Pause</span>
+          <span><strong>M</strong>: Mute</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE 10: GAMEPLAY HUD -->
+  <section id="gameHud" class="game-hud" aria-label="Gameplay HUD">
+    <div class="hud-top">
+      <div class="hud-left">
+        <div class="hud-level-badge">
+          <span id="hudWorldLabel" class="hud-world">WORLD 1</span>
+          <span id="hudLevelTitle" class="hud-title">1. The Awakening</span>
+        </div>
+        <p id="hudObjective" class="hud-objective">Cancel the incoming ripple below 0.25 amplitude.</p>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-stat-pill" id="hudTidePill">
+          <span class="stat-label">TIDE</span>
+          <span id="hudTideValue" class="stat-value">STEADY</span>
+        </div>
+        <div class="hud-stat-pill" id="hudTimerPill">
+          <span class="stat-label">PLASTER</span>
+          <span id="hudTimerValue" class="stat-value">&infin;</span>
+        </div>
+        <div class="hud-stat-pill">
+          <span class="stat-label">MOVES</span>
+          <span id="hudMovesValue" class="stat-value">0</span>
+        </div>
+        <div class="hud-stat-pill" id="hudComboPill">
+          <span class="stat-label">COMBO</span>
+          <span id="hudComboValue" class="stat-value">x1.0</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btnHudHint" class="hud-icon-btn" title="Puzzle Hint (H)">HINT</button>
+        <button id="btnHudRestart" class="hud-icon-btn" title="Restart Level (R)">RESTART</button>
+        <button id="btnHudMute" class="hud-icon-btn" title="Toggle Sound (M)">AUDIO</button>
+        <button id="btnHudPause" class="hud-icon-btn hud-btn-pause" title="Pause (P / Esc)">PAUSE</button>
+      </div>
+    </div>
+
+    <!-- Live Wave Superposition Oscilloscope & Status -->
+    <div class="hud-bottom">
+      <div class="oscilloscope-panel">
+        <div class="osc-header">
+          <span>WAVE SUPERPOSITION</span>
+          <span id="hudInterferencePct" class="osc-pct">0% Cancelled</span>
+        </div>
+        <canvas id="oscilloscopeCanvas" width="320" height="68"></canvas>
+        <div class="osc-legend">
+          <span class="leg-incoming">Incoming</span>
+          <span class="leg-counter">Mosaic</span>
+          <span class="leg-result">Combined</span>
+          <span id="hudTargetStatus" class="target-status">UNSTABLE</span>
+        </div>
+      </div>
+
+      <div id="hudHintBanner" class="hud-hint-banner" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- PAUSE MODAL -->
+  <section id="pauseOverlay" class="overlay modal-overlay" aria-label="Game Paused">
+    <div class="modal-card">
+      <p class="panel-eyebrow">SANCTUARY PAUSED</p>
+      <h2 class="modal-title">PAUSED</h2>
+      <div class="modal-actions">
+        <button id="btnResumeGame" class="btn-primary">RESUME</button>
+        <button id="btnPauseRestart" class="btn-secondary">RESTART LEVEL</button>
+        <button id="btnPauseSettings" class="btn-secondary">SETTINGS</button>
+        <button id="btnPauseHowTo" class="btn-secondary">HOW TO PLAY</button>
+        <button id="btnPauseQuit" class="btn-ghost">EXIT TO MENU</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIN / LEVEL COMPLETE MODAL -->
+  <section id="winOverlay" class="overlay modal-overlay" aria-label="Level Complete">
+    <div class="modal-card modal-win">
+      <p id="winEyebrow" class="panel-eyebrow">FRESCO PRESERVED</p>
+      <h2 id="winTitle" class="modal-title">HARMONY ACHIEVED</h2>
+      <div id="winStars" class="win-stars" aria-label="Star Rating">
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star">&#9733;</span>
+      </div>
+      <div class="win-stats">
+        <div class="win-stat"><span>SCORE</span><strong id="winScore">0</strong></div>
+        <div class="win-stat"><span>MOVES</span><strong id="winMoves">0</strong></div>
+        <div class="win-stat"><span>TIME</span><strong id="winTime">0.0s</strong></div>
+        <div class="win-stat"><span>XP GAINED</span><strong id="winXP">+0</strong></div>
+      </div>
+      <p id="winRewardNote" class="win-reward-note"></p>
+      <div class="modal-actions">
+        <button id="btnNextLevel" class="btn-primary">NEXT CHAMBER</button>
+        <button id="btnWinReplay" class="btn-secondary">REPLAY FOR 3 STARS</button>
+        <button id="btnWinMenu" class="btn-ghost">MAIN MENU</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOSE / GAME OVER MODAL -->
+  <section id="loseOverlay" class="overlay modal-overlay" aria-label="Fresco Lost">
+    <div class="modal-card modal-lose">
+      <p class="panel-eyebrow">FRESCO FRACTURED</p>
+      <h2 class="modal-title">ALIGNMENT FAILED</h2>
+      <p id="loseReason" class="lose-reason">The lime plaster dried before the destructive ripples could be calmed.</p>
+      <div class="modal-actions">
+        <button id="btnLoseRetry" class="btn-primary">TRY AGAIN</button>
+        <button id="btnLoseMenu" class="btn-ghost">MAIN MENU</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENT UNLOCK TOAST -->
+  <div id="achievementToast" class="achievement-toast" role="status" aria-live="polite">
+    <div class="toast-icon">&#10022;</div>
+    <div class="toast-body">
+      <span class="toast-label">ACHIEVEMENT UNLOCKED</span>
+      <strong id="toastTitle">Title</strong>
+      <span id="toastDesc">Description</span>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
