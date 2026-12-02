@@ -617,6 +617,14 @@ class PlasterMosaicGame {
   }
 }
 
-window.addEventListener('DOMContentLoaded', () => {
-  window.__plasterMosaicGame = new PlasterMosaicGame();
-});
+function initGame() {
+  if (!window.__plasterMosaicGame) {
+    window.__plasterMosaicGame = new PlasterMosaicGame();
+  }
+}
+
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', initGame);
+} else {
+  initGame();
+}
